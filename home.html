@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loja - Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Minha Loja</h1>
+    <nav>
+      <a href="{{ url_for('cadastro') }}">+ Adicionar produto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Produtos</h2>
+      <p>Lista dos produtos cadastrados no sistema.</p>
+    </section>
+
+    {% if products and products|length > 0 %}
+      <section class="grid">
+        {% for p in products %}
+          <article class="card">
+            <img class="thumb" src="{{ p.image_url }}" alt="Imagem de {{ p.name }}" onerror="this.src='https://via.placeholder.com/400x300?text=Sem+imagem'">
+            <div class="card-body">
+              <div class="title">{{ p.name }}</div>
+              <div class="meta">Em estoque: {{ p.quantity }}</div>
+              <div class="badge">Detalhes</div>
+            </div>
+          </article>
+        {% endfor %}
+      </section>
+    {% else %}
+      <section class="empty">
+        <p>Nenhum produto cadastrado ainda.</p>
+        <p><a href="{{ url_for('cadastro') }}">Clique aqui para cadastrar o primeiro produto</a></p>
+      </section>
+    {% endif %}
+  </main>
+
+  <footer>
+    &copy; {{ current_year if current_year is defined else '' }} Minha Loja — Exemplo com Flask
+  </footer>
+</body>
+</html>
